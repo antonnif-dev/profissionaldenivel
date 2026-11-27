@@ -1,0 +1,10 @@
+'use client';
+import {useState} from 'react';
+import {Calculator} from 'lucide-react';
+import {Card} from '@/components/ui/card';
+import {Input} from '@/components/ui/input';
+import {Button} from '@/components/ui/button';
+import {CALCULATORS,evaluate} from './calculators';
+import {Heading,Field} from './ui';
+function CalculatorCard({calculator:c}:{calculator:typeof CALCULATORS[number]}){const [raw,setRaw]=useState<Record<string,string>>({});const result=evaluate(c,raw);const filled=c.fields.every(f=>!!raw[f.key]?.trim());return <Card className="space-y-4"><div className="flex items-start gap-3"><Calculator size={21} className="shrink-0 text-primary"/><div><h2 className="font-semibold text-lg">{c.title}</h2><p className="text-sm text-muted-foreground">{c.description}</p></div></div><div className="grid gap-3 sm:grid-cols-2">{c.fields.map(f=><Field key={f.key} label={f.label}><Input inputMode="decimal" value={raw[f.key]??''} onChange={e=>setRaw({...raw,[f.key]:e.target.value})} placeholder="0,00"/></Field>)}</div><div className="rounded-xl bg-muted p-4" aria-live="polite">{result?result.map(r=><div key={r.label} className="mb-2 last:mb-0"><p className="text-xs text-muted-foreground">{r.label}</p><p className="break-words text-xl font-bold tabular-nums text-primary">{r.value}</p></div>):<p className="text-sm text-muted-foreground">{filled?'Valores inválidos ou denominador zero. Revise os campos e percentuais.':'Preencha os campos para calcular.'}</p>}</div><p className="text-xs text-muted-foreground"><strong>Fórmula:</strong> {c.formula}</p><Button variant="outline" onClick={()=>setRaw({})}>Limpar</Button></Card>;}
+export function CalculatorPanel(){return <div className="space-y-5"><Heading title="Calculadoras financeiras" description="Simule cenários de gestão com seus próprios valores. Nada é enviado ou salvo automaticamente."/><div className="grid gap-4 xl:grid-cols-2">{CALCULATORS.map(c=><CalculatorCard key={c.id} calculator={c}/>)}</div><p className="text-sm text-muted-foreground">Resultados gerenciais e simulações condicionais, não aconselhamento contábil, fiscal ou de investimento.</p></div>;}

@@ -1,0 +1,2 @@
+import { auth } from './firebase-admin.mjs';
+try{await auth.projectConfigManager().updateProjectConfig({multiFactorConfig:{state:'ENABLED',providerConfigs:[{state:'ENABLED',totpProviderConfig:{adjacentIntervals:1}}]}});console.log('TOTP configurado. Confira o projeto no Identity Platform.');}catch{console.error('Não foi possível configurar TOTP. Confira permissões e upgrade Identity Platform.');process.exitCode=1;}

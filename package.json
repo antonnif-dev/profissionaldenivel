@@ -1,0 +1,61 @@
+{
+  "name": "creator-pro",
+  "version": "0.12.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "admin:init": "node --env-file=.env.local scripts/init-admin.mjs",
+    "firebase:totp": "node --env-file=.env.local scripts/enable-totp.mjs",
+    "check:domain": "node scripts/checks/run-domain.cjs",
+    "verify": "next typegen && npm run typecheck && npm run lint && npm test && npm run build",
+    "preflight": "node scripts/preflight.mjs",
+    "firebase:check": "node --env-file=.env.local scripts/check-firebase.mjs",
+    "check:release": "node scripts/checks/patch12-preflight.mjs"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "lucide-react": "^0.468.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.0.0",
+    "@radix-ui/react-slot": "^1.2.0",
+    "zod": "^4.0.0",
+    "react-hook-form": "^7.60.0",
+    "@hookform/resolvers": "^5.2.0",
+    "server-only": "^0.0.1",
+    "firebase": "^12.0.0",
+    "firebase-admin": "^13.5.0",
+    "qrcode": "^1.5.4",
+    "dexie": "^4.2.0",
+    "recharts": "^3.0.0",
+    "jspdf": "^4.2.1"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.4.6",
+    "prettier": "^3.6.0",
+    "vitest": "^4.0.0",
+    "@playwright/test": "^1.56.0",
+    "@types/qrcode": "^1.5.5",
+    "fake-indexeddb": "^6.2.0"
+  }
+}

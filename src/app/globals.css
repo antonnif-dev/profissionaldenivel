@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@theme inline {
+ --color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-border:var(--border);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-destructive:var(--destructive);--color-success:var(--success);--color-warning:var(--warning);--color-danger:var(--danger);--font-sans:"Inter Variable",system-ui,sans-serif;
+}
+:root{color-scheme:dark;--background:#0f1117;--foreground:#f8fafc;--card:#171a23;--muted:#212532;--muted-foreground:#94a3b8;--border:#303647;--primary:#a78bfa;--primary-foreground:#17112b;--destructive:#b91c1c;--danger:#fca5a5;--success:#22c55e;--warning:#f59e0b;}
+:root[data-theme=light]{color-scheme:light;--background:#f5f6fa;--foreground:#151827;--card:#fff;--muted:#eceef5;--muted-foreground:#536078;--border:#d5d9e4;--primary:#6d28d9;--primary-foreground:#fff;--destructive:#b91c1c;--danger:#991b1b;--success:#166534;--warning:#92400e;}
+*{box-sizing:border-box}html{min-width:0}body{margin:0;background:var(--background);color:var(--foreground);font-family:"Inter Variable",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}a,button,input,select,textarea{outline-color:var(--primary)}a:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:4px}button:not(:disabled){cursor:pointer}::selection{background:#8b5cf6;color:#fff}.auth-grid{display:grid;grid-template-columns:minmax(0,1fr)}.auth-aside{color:#f8fafc;background:radial-gradient(ellipse at 12% 24%,#35245d 0,transparent 52%),radial-gradient(ellipse at 85% 80%,#30235e 0,transparent 45%),#171a23;border-right:1px solid #303647}.auth-aside>div:first-child{color:#fff}.auth-aside .bg-primary{background:#a78bfa;color:#17112b}.skip{position:absolute;top:0;left:0;z-index:50;transform:translateY(-110%);background:var(--card);padding:12px}.skip:focus{transform:translateY(0)}@media(min-width:1024px){.auth-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Patch 11: accessible focus and narrow-screen resilience without hiding overflow. */
+main{min-width:0;overflow-wrap:anywhere}main:focus{outline:none}
+input,select,textarea{max-width:100%;min-width:0;font:inherit}button{max-width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+input[type=checkbox],input[type=radio]{accent-color:var(--primary)}
+@media(max-width:640px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}.recharts-responsive-container{min-width:0}}

@@ -1,0 +1,5 @@
+import { test,expect } from '@playwright/test';
+for(const path of ['/admin/clientes/novo','/admin/clientes/exemplo','/admin/configuracoes'])test(`admin privado ${path}`,async({page})=>{await page.goto(path);await expect(page).toHaveURL(/\/login/);});
+for(const path of ['/api/admin/users','/api/admin/users/exemplo'])test(`API não expõe conta ${path}`,async({request})=>{const r=await request.get(path);expect(r.status()).toBe(401);expect(r.headers()['cache-control']).toContain('no-store');});
+for(const path of ['/api/admin/users','/api/admin/users/exemplo/suspend','/api/admin/users/exemplo/reactivate','/api/admin/users/exemplo/revoke-sessions','/api/admin/users/exemplo/password-reset','/api/admin/users/exemplo/mfa-reset'])test(`API bloqueia mutação sem origem ${path}`,async({request})=>{const r=await request.post(path,{data:{confirmed:true}});expect(r.status()).toBe(403);});
+test('API bloqueia edição e exclusão sem origem',async({request})=>{const p='/api/admin/users/exemplo';expect((await request.patch(p,{data:{}})).status()).toBe(403);expect((await request.delete(p,{data:{}})).status()).toBe(403);});

@@ -1,0 +1,59 @@
+import { PILLARS,QUESTIONS,type PillarId } from '../diagnostics/catalog';
+export type Condition={kind:'answer';question:string;max:number}|{kind:'pair';questions:[string,string];max:number}|{kind:'context';key:'backup'|'low-time'|'audio-beginner'|'finance-beginner'|'privacy'|'no-expenses'|'no-revenues'};
+export type Recommendation={id:string;pillar:PillarId;question?:string;condition:Condition;priority:'critical'|'high'|'normal';title:string;problem:string;guidance:string;task:string;minutes:number;tool:string;module:string;criterion:string};
+const specificTools:Record<string,string>={'finance-1':'/app/financas/receitas','finance-2':'/app/financas/despesas','finance-3':'/app/financas/calculadoras','security-3':'/app/configuracoes/backup','security-4':'/app/estudio/analisador','audiovisual-2':'/app/estudio/iluminacao'};
+const questionRules:Recommendation[]=QUESTIONS.map(q=>{const p=PILLARS.find(p=>p.id===q.pillar)!;return {id:`rule-${q.id}`,pillar:q.pillar,question:q.id,condition:{kind:'answer',question:q.id,max:2},priority:q.critical?'critical':'high',title:q.title,problem:`Sua autoavaliação indica que esta prática ainda não está consolidada: ${q.text}`,guidance:q.action,task:q.title,minutes:q.minutes,tool:specificTools[q.id]??p.tool,module:p.module,criterion:q.criterion};});
+// Each row combines two distinct gaps. These are supplementary, not duplicates of single-question actions.
+const combined:Record<PillarId,readonly (readonly [number,number,string,string,string,string,number])[]>={
+ visual:[
+ [1,2,'Montar uma folha de referência','Cores e tipografia ainda variam.','Crie uma folha com amostras de cor e exemplos de títulos e texto.','Folha com amostras e hierarquia revisada.',25],
+ [3,4,'Validar o guia em tela pequena','O guia e sua aplicação não estão consolidados.','Use o guia em um documento neutro; revise em celular e registre ajustes.','Documento e ajustes registrados.',25],
+ [3,5,'Criar processo de atualização visual','Referências e versões podem divergir.','Nomeie o guia com versão e arquive o anterior em pasta separada.','Guia versionado com histórico.',15]],
+ audiovisual:[
+ [1,4,'Montar teste comparativo de câmera','Dimensões e nitidez não são verificadas regularmente.','Compare dois arquivos de um objeto neutro em resolução igual; anote foco e apoio utilizados.','Comparação técnica registrada.',25],
+ [2,3,'Conferir condições do ambiente','Luz e ruído ainda não são avaliados sistematicamente.','Faça um checklist de reflexos, ruídos, tomadas e obstáculos em ambiente vazio.','Checklist ambiental preenchido.',20],
+ [4,5,'Preparar inspeção preventiva','Estabilidade e manutenção precisam de rotina.','Crie roteiro com conferência de suporte, bateria e foco usando objeto neutro.','Roteiro testado.',20]],
+ identity:[
+ [1,4,'Criar ficha de revisão de objetivos','Objetivos e revisão não estão organizados.','Registre objetivo, indicador de conclusão e próxima data de revisão.','Ficha com dois objetivos.',20],
+ [2,3,'Criar política pessoal de decisão','Limites pessoais e critérios de trabalho podem se confundir.','Defina situações que exigem recusa por privacidade, descanso ou orçamento.','Três situações e decisão registradas.',20],
+ [1,5,'Relacionar objetivos a recursos','Objetivos podem não considerar recursos disponíveis.','Associe cada objetivo a tempo, equipamento e habilidade necessária.','Mapa de recursos para dois objetivos.',25]],
+ communication:[
+ [1,3,'Criar revisão de mensagens','Clareza e conferência ainda não são rotineiras.','Revise uma mensagem neutra usando lista de clareza, destinatário e anexos.','Checklist aplicado.',15],
+ [2,4,'Preparar avisos de indisponibilidade','Modelos e disponibilidade não estão definidos.','Crie um aviso administrativo de ausência com prazo realista e sem dados pessoais.','Aviso privado revisado.',15],
+ [3,5,'Verificar informações e prazos','Informações podem ser enviadas sem conferência.','Crie uma etapa de confirmação de fonte e prazo antes de enviar documentos.','Etapa documentada.',15]],
+ presence:[
+ [1,4,'Auditar contas e permissões','Inventário e revisão de acesso estão incompletos.','Associe cada conta a uma data de revisão e a permissões a verificar, sem credenciais.','Inventário com revisão de acesso.',25],
+ [2,5,'Criar agenda de revisão de contatos','Contatos podem ficar desatualizados.','Defina uma data de revisão e registre apenas o status de conferência.','Agenda e status registrados.',15],
+ [3,5,'Criar rotina de arquivo','Arquivos e revisões não seguem rotina consistente.','Defina nomenclatura, pasta de arquivo e frequência de revisão.','Padrão e frequência registrados.',20]],
+ planning:[
+ [1,2,'Estimar uma semana de tarefas','Tempo e decomposição de atividades não estão alinhados.','Some as estimativas de três tarefas administrativas e compare com horas disponíveis.','Estimativas compatíveis com a semana.',20],
+ [3,5,'Agendar estudo e descanso','Estudo e revisão semanal precisam de espaço.','Reserve dois blocos curtos, um para aprendizado e outro para revisão, sem comprometer descanso.','Dois blocos registrados.',15],
+ [2,4,'Reduzir pendências grandes','Tarefas grandes e status podem dificultar organização.','Escolha uma pendência, divida em etapas e atribua status individual.','Três etapas com status.',20]],
+ boundaries:[
+ [1,2,'Preparar protocolo de encerramento','Disponibilidade e interrupção de contatos precisam de definição.','Anote quando desligar notificações e como bloquear contatos abusivos.','Protocolo privado registrado.',15],
+ [3,4,'Revisar minimização e consentimento','Há práticas de privacidade e consentimento incompletas.','Defina regra para não prosseguir diante de idade ou consentimento incertos e evite guardar dados de terceiros.','Regra e checklist de minimização.',20],
+ [2,5,'Preparar rede de apoio','Interrupção de abuso e busca de ajuda precisam de roteiro.','Liste canais oficiais e ações de bloqueio e denúncia sem copiar conteúdo sensível.','Roteiro de apoio registrado.',15]],
+ finance:[
+ [1,2,'Realizar fechamento gerencial','Receitas e despesas estão incompletas.','Concilie registros próprios de um período fechado e destaque valores ainda não confirmados.','Fechamento com pendências identificadas.',30],
+ [1,3,'Conferir um extrato de recebimento','Receitas e taxas podem estar misturadas.','Compare valor recebido com valor bruto e taxas no comprovante; registre divergências.','Extrato conciliado.',20],
+ [4,5,'Mapear compromissos essenciais','Orçamentos e reservas não estão separados.','Liste despesas essenciais pessoais e profissionais em controles distintos; revise a reserva.','Dois controles e reserva revisados.',25]],
+ performance:[
+ [1,2,'Criar ficha de registros gerenciais','Horas e indicadores não seguem definições consistentes.','Crie ficha com período, unidade, fonte e horas administrativas.','Ficha preenchida para um período.',20],
+ [2,3,'Documentar dados indisponíveis','Indicadores podem confundir ausência com zero.','Defina quais campos são obrigatórios e quando marcar indisponível.','Dicionário com três campos.',15],
+ [4,5,'Revisar comparabilidade','Comparações podem gerar interpretações precipitadas.','Registre diferenças de período e contexto antes de comparar despesas ou horas.','Comparação com ressalvas.',20]],
+ security:[
+ [1,2,'Reforçar proteção de contas','Senhas e segundo fator requerem revisão.','Priorize contas que controlam recuperação de outras contas; confira senha exclusiva e MFA.','Contas de recuperação conferidas.',25],
+ [3,5,'Preparar recuperação de incidentes','Backup e resposta a incidentes estão incompletos.','Confirme backup criptografado e anote como recuperar acesso em caso de perda do dispositivo.','Backup e roteiro verificados.',25],
+ [4,5,'Revisar exposição de dados','Metadados e resposta a incidentes precisam de atenção.','Verifique localização em um arquivo neutro e revise permissões de localização do dispositivo.','Arquivo e permissões conferidos.',20]],
+};
+const pairRules:Recommendation[]=PILLARS.flatMap(p=>combined[p.id].map(([a,b,title,problem,guidance,criterion,minutes],i)=>({id:`combined-${p.id}-${i+1}`,pillar:p.id,condition:{kind:'pair',questions:[`${p.id}-${a}`,`${p.id}-${b}`],max:2},priority:p.id==='security'?'critical':'normal',title,problem,guidance,task:title,minutes,tool:p.tool,module:p.module,criterion})));
+const contextRules:Recommendation[]=[
+ {id:'context-backup',pillar:'security',condition:{kind:'context',key:'backup'},priority:'critical',title:'Atualizar backup local',problem:'Não há registro de backup gerado nos últimos sete dias.',guidance:'Exporte o cofre criptografado e confirme que o arquivo foi guardado em local seguro.',task:'Gerar backup',minutes:10,tool:'/app/configuracoes/backup',module:'11',criterion:'Arquivo criptografado gerado e guardado.'},
+ {id:'context-time',pillar:'planning',condition:{kind:'context',key:'low-time'},priority:'high',title:'Planejar conforme disponibilidade',problem:'O tempo semanal informado é reduzido.',guidance:'Escolha somente uma atividade de organização de até dez minutos quando houver disponibilidade. Se não houver tempo, adie sem acumular compromissos.',task:'Revisar disponibilidade',minutes:10,tool:'/app/perfil',module:'7',criterion:'Uma disponibilidade realista registrada.'},
+ {id:'context-av',pillar:'audiovisual',condition:{kind:'context',key:'audio-beginner'},priority:'normal',title:'Estudar fundamentos técnicos',problem:'Você informou conhecimento audiovisual inicial e práticas técnicas ainda não consolidadas.',guidance:'Comece pela leitura de resolução, proporção e foco usando objetos neutros; não compre equipamentos antes de identificar a necessidade.',task:'Anotar conceitos fundamentais',minutes:20,tool:'/app/estudio/analisador',module:'3',criterion:'Três conceitos explicados com palavras próprias.'},
+ {id:'context-fin',pillar:'finance',condition:{kind:'context',key:'finance-beginner'},priority:'normal',title:'Aprender conceitos financeiros básicos',problem:'Você informou conhecimento financeiro inicial e práticas financeiras ainda não consolidadas.',guidance:'Diferencie recebimento, despesa e saldo em um exemplo de orçamento pessoal fictício, sem registrar o exemplo como dado real.',task:'Revisar conceitos',minutes:20,tool:'/app/financas/calculadoras',module:'8',criterion:'Três conceitos diferenciados.'},
+ {id:'context-privacy',pillar:'security',condition:{kind:'context',key:'privacy'},priority:'high',title:'Revisar separação de identidades',problem:'A separação de identidade consta entre suas preferências de privacidade.',guidance:'Verifique se contatos profissionais não revelam dados pessoais desnecessários. Revise permissões e recuperação de contas.',task:'Revisar identidade e privacidade',minutes:15,tool:'/app/configuracoes/privacidade',module:'11',criterion:'Contatos e permissões revisados.'},
+ {id:'context-expenses',pillar:'finance',condition:{kind:'context',key:'no-expenses'},priority:'normal',title:'Conferir controle local de despesas',problem:'Não há despesas registradas neste cofre e você declarou que o controle ainda não está consolidado.',guidance:'Se houver despesas reais, cadastre-as; se não houver, mantenha o período sem registros. Não invente valores.',task:'Conferir despesas reais',minutes:15,tool:'/app/financas/despesas',module:'8',criterion:'Despesas reais registradas ou ausência confirmada.'},
+ {id:'context-revenues',pillar:'finance',condition:{kind:'context',key:'no-revenues'},priority:'normal',title:'Conferir controle local de receitas',problem:'Não há receitas registradas neste cofre e você declarou que o controle ainda não está consolidado.',guidance:'Se houver recebimentos reais, registre-os com data e valor efetivamente recebido; não crie dados fictícios.',task:'Conferir recebimentos reais',minutes:15,tool:'/app/financas/receitas',module:'8',criterion:'Recebimentos reais registrados ou ausência confirmada.'},
+];
+export const RULES=[...questionRules,...pairRules,...contextRules];
